@@ -11,6 +11,7 @@ import { useAjustes } from "./usarAjustes";
 import { Icone, type NomeIcone } from "./icones";
 import { Aviso } from "./ui";
 import { LogoVivo } from "./logo";
+import { BarraSuite, useRecolhida } from "./BarraSuite";
 import { precisaApresentar } from "./apresentacao";
 import { lerVisto as lerNovidadesVistas, novasDesde, type Novidade } from "./novidades";
 import { Apresentacao } from "./telas/Apresentacao";
@@ -76,6 +77,7 @@ export function App() {
   const sairDaConta = () => { if (sessao) void sair(sessao.token); definirSessao(null); };
   const [aba, setAba] = useState<IdAba>("inicio");
   const [menu, setMenu] = useState(false);
+  const [recolhida, recolher] = useRecolhida();
   const [saindo, setSaindo] = useState(false);
   const [pedido, setPedido] = useState<PedidoDeLancamento | null>(null);
   const [apresentar, setApresentar] = useState(() => precisaApresentar());
@@ -139,14 +141,18 @@ export function App() {
   const aoSoltar = (e: TouchEvent) => { const t = e.changedTouches[0]; const i = inicioToque.current; inicioToque.current = null; if (t && i != null && t.clientX - i > 60) setMenu(true); };
   const falha = erroDeGravacao();
   const Marca = ({ tam }: { tam: number }) => <><LogoVivo tam={tam} /><div><div className="text-lg font-semibold leading-tight tracking-wide">Vyntem</div><div className="text-[11px] text-suave">Finanças com IA</div></div></>;
+  const doMenu = {
+    nome: "Vyntem", sub: "Vetorial Tech", aba, logo: <LogoVivo tam={42} />,
+    itens: ABAS.map((a) => ({ id: a.id, rotulo: a.rotulo, icone: <Icone nome={a.icone} tam={19} /> })),
+    grupos: [["Dinheiro", ["inicio", "lancamentos", "pendencias", "graficos"]], ["Cadastros", ["contas", "categorias"]], ["Ajuda e conta", ["assistente", "ajustes", "conta"]]] as const,
+    atalhos: ([["lancamentos", "Lançamentos"], ["pendencias", "Pendências"], ["graficos", "Gráficos"], ["assistente", "Assistente"]] as const).flatMap(([id, rotulo]) => ABAS.filter((a) => a.id === id).map((a) => ({ rotulo, icone: <Icone nome={a.icone} tam={20} />, fazer: () => ir(a.id) }))),
+    rodape: BUILD ? `Versão 1.${BUILD}` : "Versão de desenvolvimento"
+  };
   return (
     <div onTouchStart={aoTocar} onTouchEnd={aoSoltar} className="casca mx-auto flex min-h-dvh max-w-7xl">
       {novidades.length > 0 && <Novidades itens={novidades} aoFechar={() => setNovidades([])} />}
-      <aside className="menu-vidro sticky top-2 my-2 ml-2 hidden h-[calc(100dvh-16px)] w-56 flex-none flex-col rounded-3xl px-3 pb-3 pt-4 sm:flex">
-        <div className="mb-4 flex items-center gap-2 px-1"><Marca tam={44} /></div>
-        <nav aria-label="Seções" className="flex-1 space-y-1 overflow-y-auto pr-1">{ABAS.map((a) => <button key={a.id} onClick={() => setAba(a.id)} aria-current={aba === a.id ? "page" : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm transition ${aba === a.id ? "bg-neon/15 text-neon shadow-[0_0_18px_-6px_var(--color-neon)]" : "text-suave hover:bg-white/5 hover:text-texto"}`}><Icone nome={a.icone} tam={20} />{a.rotulo}</button>)}</nav>
-        <div className="px-2 pt-3 text-[11px] text-suave">{BUILD ? `Versão 1.${BUILD}` : "Versão de desenvolvimento"}</div>
-      </aside>
+      {/* menu padrão da suíte: fixo no computador, recolhido no tablet */}
+      <BarraSuite {...doMenu} ir={ir} recolhida={recolhida} aoRecolher={recolher} className="barra-fixa !hidden sm:!flex" />
       <div className={`flex min-h-dvh min-w-0 flex-1 flex-col px-4 ${aba === "assistente" ? "pb-4" : "pb-24"} pt-4 sm:pb-10`}>
         <header className="mb-4 flex items-start justify-between gap-2">
           {/* padrão da suíte no celular: a marca no canto de cima e o botão do menu logo abaixo dela */}
@@ -173,13 +179,10 @@ export function App() {
 
       <NovoLancamento pedido={pedido} aoFechar={() => setPedido(null)} />
       {saindo && <div role="status" className="fixed inset-x-0 bottom-24 z-50 mx-auto w-max max-w-[90%] rounded-full border border-white/10 bg-black/80 px-4 py-2 text-sm text-texto backdrop-blur">Toque em voltar de novo para sair</div>}
-      <div className={`fixed inset-0 z-40 sm:hidden ${menu ? "" : "pointer-events-none"}`} aria-hidden={!menu}>
+      {/* menu no celular: a mesma barra entra como gaveta */}
+      <div className={`fixed inset-0 z-40 sm:hidden ${menu ? "" : "pointer-events-none invisible"}`} aria-hidden={!menu}>
         <div onClick={() => setMenu(false)} className={`absolute inset-0 bg-black/60 transition-opacity ${menu ? "opacity-100" : "opacity-0"}`} />
-        <nav aria-label="Menu" className={`menu-vidro absolute inset-y-0 left-0 flex w-72 max-w-[82%] flex-col rounded-r-3xl p-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-[max(12px,env(safe-area-inset-top))] shadow-2xl transition-transform duration-200 ${menu ? "translate-x-0" : "-translate-x-full"}`}>
-          <div className="mb-3 flex items-center gap-2 px-1"><LogoVivo tam={36} /><div className="flex-1 text-base font-semibold">Vyntem</div><button onClick={() => setMenu(false)} aria-label="Fechar menu" className="grid size-10 place-items-center rounded-xl text-suave"><Icone nome="fechar" tam={20} /></button></div>
-          <div className="flex-1 space-y-1 overflow-y-auto">{ABAS.map((a) => <button key={a.id} onClick={() => ir(a.id)} aria-current={aba === a.id ? "page" : undefined} className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] ${aba === a.id ? "bg-neon/15 text-neon" : "text-texto hover:bg-white/5"}`}><Icone nome={a.icone} />{a.rotulo}</button>)}</div>
-          <div className="px-2 pb-2 pt-3 text-[11px] text-suave">{BUILD ? `Versão 1.${BUILD}` : "Versão de desenvolvimento"}</div>
-        </nav>
+        {menu && <BarraSuite {...doMenu} ir={ir} aoFechar={() => setMenu(false)} className="barra-gaveta" />}
       </div>
     </div>
   );
