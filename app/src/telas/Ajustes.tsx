@@ -20,7 +20,7 @@ const Chave = ({ ligado, aoMudar, rotulo, detalhe }: { ligado: boolean; aoMudar:
   </div>
 );
 
-/** Ajustes do Vyntem, no mesmo espírito dos da Vênus: aparência, atualizações, permissões. */
+/** Ajustes do Vyntenial, no mesmo espírito dos da Valenial AI: aparência, atualizações, permissões. */
 export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao) => Promise<void>; nova: InfoVersao | null }) {
   const motor = useMotor();
   const [a, definir] = useAjustes();
@@ -58,7 +58,7 @@ export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao
           <button key={id} role="tab" aria-selected={parte === id} onClick={() => trocar(id)} className={`min-h-10 rounded-full px-5 text-sm transition ${parte === id ? "bg-neon/15 text-neon" : "border border-borda text-suave"}`}>{r}</button>
         ))}
       </div>
-      {parte === "personalizar" && <Cartao titulo="Personalizar o Vyntem" acao={<button type="button" onClick={() => definir({ cor: AJUSTES_PADRAO.cor, corPersonalizada: AJUSTES_PADRAO.corPersonalizada, formato: AJUSTES_PADRAO.formato, estilo: AJUSTES_PADRAO.estilo, icones: AJUSTES_PADRAO.icones })} className="min-h-9 rounded-lg px-2 text-xs text-suave hover:text-texto">Restaurar padrão</button>}>
+      {parte === "personalizar" && <Cartao titulo="Personalizar o Vyntenial" acao={<button type="button" onClick={() => definir({ cor: AJUSTES_PADRAO.cor, corPersonalizada: AJUSTES_PADRAO.corPersonalizada, formato: AJUSTES_PADRAO.formato, estilo: AJUSTES_PADRAO.estilo, icones: AJUSTES_PADRAO.icones })} className="min-h-9 rounded-lg px-2 text-xs text-suave hover:text-texto">Restaurar padrão</button>}>
         <Previa />
 
         <Secao titulo="Cor do app" dica="Muda os destaques, botões e brilhos em tudo.">
@@ -115,7 +115,7 @@ export function AjustesTela({ aoAtualizar, nova }: { aoAtualizar: (v: InfoVersao
       {sobre === "termos" && <Termos aoFechar={() => setSobre("")} />}
       {sobre === "feedback" && <FeedbackDoApp aoFechar={() => setSobre("")} />}
       {sobre === "novidades" && <Novidades itens={novasDesde(0, NOVIDADES)} aoFechar={() => setSobre("")} />}
-      <Cartao titulo="Sobre o Vyntem">
+      <Cartao titulo="Sobre o Vyntenial">
         <div className="flex flex-wrap gap-2">
           <Botao onClick={() => setSobre("tour")}>Rever a apresentação</Botao>
           <Botao onClick={() => setSobre("termos")}>Termos de uso</Botao>

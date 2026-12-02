@@ -1,4 +1,4 @@
-// Vetorial ID: login único (o mesmo da Vênus), licença e limite de aparelhos vêm do servidor.
+// Vetorial ID: login único (o mesmo da Valenial AI), licença e limite de aparelhos vêm do servidor.
 import { SERVIDOR } from "./servidor";
 export { SERVIDOR };
 
@@ -21,7 +21,7 @@ export function aparelhoLocal(plataforma: string): Aparelho {
     if (guardado?.id) return guardado;
   } catch { /* sem armazenamento */ }
   const id = `vyntem-${plataforma}-${Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
-  const nome = plataforma === "android" ? "Celular (Vyntem)" : "Computador (Vyntem)";
+  const nome = plataforma === "android" ? "Celular (Vyntenial)" : "Computador (Vyntenial)";
   const a = { id, nome, plataforma: plataforma === "demonstracao" ? "web" : plataforma };
   try { localStorage.setItem(CHAVE_APARELHO, JSON.stringify(a)); } catch { /* ok */ }
   return a;

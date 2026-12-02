@@ -28,8 +28,8 @@ export function TelaTesteAcabou({ sessao, semPlano = false, aoVerificar, aoSair 
     <Moldura>
       <Cartao>
         <div role="alertdialog" aria-labelledby="bloq" className="space-y-4 text-center">
-          <h1 id="bloq" className="text-2xl font-semibold">{semPlano ? "O Vyntem não está no seu plano" : "O seu acesso acabou"}</h1>
-          <p className="text-sm text-suave">{semPlano ? "Escolha um plano que inclua o Vyntem para continuar. Os seus dados continuam guardados neste aparelho." : "Para continuar com os serviços, adicione uma forma de pagamento e escolha um plano. Os seus dados continuam guardados neste aparelho."}</p>
+          <h1 id="bloq" className="text-2xl font-semibold">{semPlano ? "O Vyntenial não está no seu plano" : "O seu acesso acabou"}</h1>
+          <p className="text-sm text-suave">{semPlano ? "Escolha um plano que inclua o Vyntenial para continuar. Os seus dados continuam guardados neste aparelho." : "Para continuar com os serviços, adicione uma forma de pagamento e escolha um plano. Os seus dados continuam guardados neste aparelho."}</p>
           <Botao variante="primario" className="w-full" disabled={ocupado} onClick={() => void pagar()}>Escolher plano e pagar</Botao>
           <Botao className="w-full" onClick={() => void aoVerificar()}>Já paguei: verificar de novo</Botao>
           <button className="text-xs text-suave underline" onClick={aoSair}>Sair desta conta</button>

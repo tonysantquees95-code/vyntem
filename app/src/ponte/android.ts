@@ -1,7 +1,7 @@
 import { registerPlugin } from "@capacitor/core";
 import type { Motor, ProgressoAtualizacao } from "./tipos";
 
-/** Plugin Kotlin/Java do Vyntem (android/src/VyntemPlugin.java): só a atualização do próprio app. */
+/** Plugin Kotlin/Java do Vyntenial (android/src/VyntemPlugin.java): só a atualização do próprio app. */
 interface PluginVyntem {
   instalarAtualizacao(o: { url: string; sha256: string }): Promise<void>;
   baixarAtualizacao(o: { url: string; sha256: string; tamanho: number }): Promise<void>;
@@ -25,7 +25,7 @@ export function motorAndroid(): Motor {
       } catch (e) {
         const m = e instanceof Error ? e.message : String(e);
         if (/cancel/i.test(m)) return null;
-        if (/denied|permission/i.test(m)) throw new Error("O Vyntem não tem permissão para usar a câmera. Libere em Configurações do Android › Apps › Vyntem › Permissões.");
+        if (/denied|permission/i.test(m)) throw new Error("O Vyntenial não tem permissão para usar a câmera. Libere em Configurações do Android › Apps › Vyntenial › Permissões.");
         throw new Error("Não consegui abrir a câmera.");
       }
     },

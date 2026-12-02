@@ -17,10 +17,10 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 import java.io.File;
 
-/** Parte nativa do Vyntem: só a atualização do próprio app (baixar com andamento, conferir SHA-256 e abrir a instalação). Os dados ficam no WebView. */
+/** Parte nativa do Vyntenial: só a atualização do próprio app (baixar com andamento, conferir SHA-256 e abrir a instalação). Os dados ficam no WebView. */
 @CapacitorPlugin(name = "Vyntem")
 public class VyntemPlugin extends Plugin {
-    // ------------------------------------------------------------ atualização do próprio Vyntem
+    // ------------------------------------------------------------ atualização do próprio Vyntenial
     private static final String ACAO_INSTALAR = "tech.vetorial.vyntem.INSTALAR";
     private BroadcastReceiver instalador;
 
@@ -76,7 +76,7 @@ public class VyntemPlugin extends Plugin {
         }
         if (!podeInstalar()) {
             pedirTela("instalar");
-            call.reject("Libere “Instalar apps desconhecidos” para o Vyntem na tela que abriu e toque em Atualizar de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vyntenial na tela que abriu e toque em Atualizar de novo.");
             return;
         }
         getBridge().execute(new Runnable() {
@@ -121,7 +121,7 @@ public class VyntemPlugin extends Plugin {
         });
     }
 
-    // ---- Atualização em duas etapas (igual à Vênus): baixar com barra de andamento e instalar quando a pessoa tocar.
+    // ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e instalar quando a pessoa tocar.
     private volatile String atuEstado = "parada";
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";
@@ -140,7 +140,7 @@ public class VyntemPlugin extends Plugin {
         }
         if (!podeInstalar()) {
             pedirTela("instalar");
-            call.reject("Libere “Instalar apps desconhecidos” para o Vyntem na tela que abriu e toque em Baixar de novo.");
+            call.reject("Libere “Instalar apps desconhecidos” para o Vyntenial na tela que abriu e toque em Baixar de novo.");
             return;
         }
         if ("baixando".equals(atuEstado)) { call.resolve(); return; }

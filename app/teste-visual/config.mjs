@@ -1,4 +1,4 @@
-// Telas que o teste visual visita no Vyntem.
+// Telas que o teste visual visita no Vyntenial.
 import { readFileSync } from "node:fs";
 const src = (f) => readFileSync(new URL(`../src/${f}`, import.meta.url), "utf8");
 const TERMOS = src("apresentacao.ts").match(/VERSAO_DOS_TERMOS\s*=\s*(\d+)/)[1];

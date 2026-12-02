@@ -1,4 +1,4 @@
-// Vênus → Vyntem: cada venda PAGA e confirmada na Vênus vira um lançamento de entrada na conta "Caixa da loja"
+// Valenial AI → Vyntenial: cada venda PAGA e confirmada na Valenial AI vira um lançamento de entrada na conta "Caixa da loja"
 // (nota "Pedido #123 · Maria Souza"); venda cancelada ou devolvida vira um estorno. Pedido aguardando pagamento nunca chega aqui.
 // Lógica pura (testada no Node): sem rede e sem localStorage. Dinheiro em centavos; datas AAAA-MM-DD.
 import type { Banco, Categoria, Conta, Lancamento } from "./dados.ts";

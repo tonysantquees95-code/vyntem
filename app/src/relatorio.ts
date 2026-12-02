@@ -45,7 +45,7 @@ const dataBR = (d: string): string => d.split("-").reverse().join("/");
 export async function pdfDoRelatorio(r: DadosDoRelatorio): Promise<Uint8Array> {
   const { PDFDocument, StandardFonts, rgb } = await import("pdf-lib");
   const doc = await PDFDocument.create();
-  doc.setTitle(r.titulo); doc.setCreator("Vyntem");
+  doc.setTitle(r.titulo); doc.setCreator("Vyntenial");
   const fonte = await doc.embedFont(StandardFonts.Helvetica), negrito = await doc.embedFont(StandardFonts.HelveticaBold);
   const W = 595, H = 842, M = 48;
   let pag = doc.addPage([W, H]); let y = H - M;
@@ -59,7 +59,7 @@ export async function pdfDoRelatorio(r: DadosDoRelatorio): Promise<Uint8Array> {
   const linha = () => { pag.drawLine({ start: { x: M, y: y - 4 }, end: { x: W - M, y: y - 4 }, thickness: 0.5, color: rgb(0.85, 0.85, 0.9) }); };
   const secao = (t: string) => { precisa(40); y -= 22; texto(t, M, 13, negrito, roxo); y -= 6; linha(); y -= 16; };
 
-  texto("Vyntem", M, 20, negrito, roxo); y -= 22;
+  texto("Vyntenial", M, 20, negrito, roxo); y -= 22;
   texto(r.titulo, M, 14, negrito); y -= 16;
   texto(`${rotuloVisao(r.visao)} · gerado em ${dataBR(r.geradoEm)}`, M, 9, fonte, cinza); y -= 14;
   secao("Resumo do mês");
@@ -84,6 +84,6 @@ export async function pdfDoRelatorio(r: DadosDoRelatorio): Promise<Uint8Array> {
   };
   pend("Contas a pagar em aberto", r.aPagar); pend("Contas a receber em aberto", r.aReceber);
   y -= 14; precisa(20);
-  texto("Relatório gerado pelo Vyntem no seu aparelho. Não tem valor fiscal nem contábil.", M, 8, fonte, cinza);
+  texto("Relatório gerado pelo Vyntenial no seu aparelho. Não tem valor fiscal nem contábil.", M, 8, fonte, cinza);
   return doc.save();
 }

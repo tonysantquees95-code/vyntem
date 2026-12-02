@@ -8,7 +8,7 @@ fn abrir_com_o_sistema(alvo: &str) -> Result<(), String> {
     c.arg(alvo).spawn().map(|_| ()).map_err(|e| e.to_string())
 }
 
-/// Atualização do próprio Vyntem no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
+/// Atualização do próprio Vyntenial no Windows: baixa o instalador (só do GitHub), confere o SHA-256, instala em silêncio e reabre.
 #[tauri::command]
 fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     if !cfg!(windows) {
@@ -39,7 +39,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
         .env("V_APP", &atual)
         .spawn()
         .map_err(|e| format!("Não consegui iniciar a atualização: {e}"))?;
-    // dá um respiro para o PowerShell começar e fecha o Vyntem (o instalador também fecharia, mas assim não trava)
+    // dá um respiro para o PowerShell começar e fecha o Vyntenial (o instalador também fecharia, mas assim não trava)
     std::thread::spawn(|| {
         std::thread::sleep(std::time::Duration::from_secs(20));
         std::process::exit(0);
@@ -47,7 +47,7 @@ fn instalar_atualizacao(url: String, sha256: String) -> Result<(), String> {
     Ok(())
 }
 
-// ---- Atualização em duas etapas (igual à Vênus): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
+// ---- Atualização em duas etapas (igual à Valenial AI): baixar com barra de andamento e, depois, instalar quando a pessoa escolher.
 struct Baixando {
     filho: std::process::Child,
     saida: std::path::PathBuf,
@@ -136,7 +136,7 @@ fn progresso_atualizacao() -> ProgressoAtualizacao {
     }
 }
 
-/// Instala o que já foi baixado: instalador em silêncio e o Vyntem abre de novo sozinho.
+/// Instala o que já foi baixado: instalador em silêncio e o Vyntenial abre de novo sozinho.
 #[tauri::command]
 fn instalar_atualizacao_baixada() -> Result<(), String> {
     let arquivo = BAIXADA.lock().map_err(|_| "Estado da atualização indisponível.".to_string())?.clone().ok_or("Ainda não há atualização baixada.")?;
@@ -174,5 +174,5 @@ fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![abrir_link, instalar_atualizacao, baixar_atualizacao, progresso_atualizacao, instalar_atualizacao_baixada])
         .run(tauri::generate_context!())
-        .expect("não foi possível iniciar o Vyntem");
+        .expect("não foi possível iniciar o Vyntenial");
 }

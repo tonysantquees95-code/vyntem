@@ -24,7 +24,7 @@ html[data-botoes="degrade"] .btn-primario { background: linear-gradient(135deg, 
 html[data-botoes="contorno"] .btn-primario { background: transparent; color: var(--color-neon); border: 1.5px solid var(--color-neon); }
 html[data-botoes="contorno"] .btn-primario:hover { background: color-mix(in srgb, var(--color-neon) 14%, transparent); }
 
-/* V vivo: pulsa devagar, como o orbe da Vênus */
+/* V vivo: pulsa devagar, como o orbe da Valenial AI */
 .logo-vivo { animation: vivo 4.8s ease-in-out infinite; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-neon) 45%, transparent)); }
 @keyframes vivo { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .logo-vivo { animation: none; } }

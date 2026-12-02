@@ -29,13 +29,13 @@ export function MinhaConta({ sessao, aoAtualizar, aoSair }: { sessao: Sessao; ao
       </Cartao>
 
       <Cartao titulo="Sua conta">
-        <p className="text-sm">O Vyntem é gratuito. Os outros apps da suíte seguem o plano abaixo.</p>
+        <p className="text-sm">O Vyntenial é gratuito. Os outros apps da suíte seguem o plano abaixo.</p>
         <p className="mt-1 text-xs text-suave">{estado}</p>
         <ul className="mt-2 space-y-1 text-sm text-suave">
-          <li>Vyntem: grátis para você</li>
-          <li>Vênus: {l.acesso ? "liberada" : "bloqueada"}</li>
-          <li>Vindex: {l.apps?.vindex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
-          <li>Vortex: {l.apps?.vortex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
+          <li>Vyntenial: grátis para você</li>
+          <li>Valenial AI: {l.acesso ? "liberada" : "bloqueada"}</li>
+          <li>Vindexial: {l.apps?.vindex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
+          <li>Vortexial: {l.apps?.vortex === false ? "não incluído no seu plano" : l.acesso ? "liberado" : "bloqueado"}</li>
         </ul>
         <div className="mt-3 flex flex-wrap gap-2">
           <Botao variante="primario" onClick={() => void motor.abrirLink(SITE_DA_CONTA)}>Gerenciar conta e assinatura</Botao>

@@ -1,4 +1,4 @@
-// Busca no servidor as vendas pagas que a Vênus mandou e lança no Vyntem. Só roda com o Vetorial ID; sem internet, tenta de novo depois.
+// Busca no servidor as vendas pagas que a Valenial AI mandou e lança no Vyntenial. Só roda com o Vetorial ID; sem internet, tenta de novo depois.
 import { chamar } from "./conta";
 import { aplicarEntradas, entradaValida } from "./caixa";
 import { receberVendasDaLoja } from "./banco";

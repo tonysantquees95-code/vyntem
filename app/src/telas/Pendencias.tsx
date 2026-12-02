@@ -59,7 +59,7 @@ export function Pendencias({ aviso }: { aviso?: string }) {
       </Cartao>
       {aviso && <Aviso>{aviso}</Aviso>}
       <Botao variante="primario" className="w-full" onClick={() => setEditando("nova")}><Icone nome="mais" tam={18} /> Nova conta a pagar ou receber</Botao>
-      {visivel.pendencias.length === 0 && <Vazio>Nenhuma conta ainda. Cadastre o que vai vencer (aluguel, fornecedor, uma venda a receber) e o Vyntem avisa na véspera e no dia.</Vazio>}
+      {visivel.pendencias.length === 0 && <Vazio>Nenhuma conta ainda. Cadastre o que vai vencer (aluguel, fornecedor, uma venda a receber) e o Vyntenial avisa na véspera e no dia.</Vazio>}
       <Grupo titulo="Atrasadas" itens={g.atrasadas} tom="alerta" />
       <Grupo titulo="Hoje" itens={g.hoje} />
       <Grupo titulo="Próximos 7 dias" itens={g.semana} />
@@ -133,7 +133,7 @@ function FormularioDePendencia({ aberto, pendencia, aoFechar, escopoPadrao }: { 
   );
 }
 
-/** "Paguei" / "Recebi": escolhe a conta e o dia, e o Vyntem faz o lançamento. */
+/** "Paguei" / "Recebi": escolhe a conta e o dia, e o Vyntenial faz o lançamento. */
 function FolhaDePagamento({ pendencia, aoFechar }: { pendencia: Pendencia | null; aoFechar: () => void }) {
   const banco = useBanco();
   const contas = banco.contas.filter((c) => !c.arquivada);
@@ -156,7 +156,7 @@ function FolhaDePagamento({ pendencia, aoFechar }: { pendencia: Pendencia | null
           <div className="block text-xs text-suave">Dia<SeletorDeData valor={data} aoMudar={setData} hoje={hojeISO()} /></div>
           <div className="block text-xs text-suave">{receita ? "Entrou em" : "Saiu de"}<Escolha rotulo={receita ? "Entrou em" : "Saiu de"} valor={contaId} aoMudar={setContaId} opcoes={contas.map((c) => ({ id: c.id, rotulo: c.nome, detalhe: c.tipo === "cartao" ? "Cartão de crédito" : (c.escopo ?? "pessoal") === "negocio" ? "Negócio" : undefined }))} /></div>
         </div>
-        <Aviso tom="ok">O Vyntem faz o lançamento {receita ? "de entrada" : "de saída"} nessa conta e tira a conta da lista.</Aviso>
+        <Aviso tom="ok">O Vyntenial faz o lançamento {receita ? "de entrada" : "de saída"} nessa conta e tira a conta da lista.</Aviso>
         <Botao variante="primario" className="w-full" onClick={() => { if (contaId) { pagarPendencia(pendencia.id, contaId, data); aoFechar(); } }}>{receita ? "Confirmar recebimento" : "Confirmar pagamento"}</Botao>
       </div>
     </Folha>

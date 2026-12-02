@@ -1,4 +1,4 @@
-// Contas do Vyntem: funções puras (sem tela, sem armazenamento), por isso fáceis de testar.
+// Contas do Vyntenial: funções puras (sem tela, sem armazenamento), por isso fáceis de testar.
 import type { Categoria, Conta, Lancamento, Banco } from "./dados.ts";
 
 // ------------------------------------------------------------ dinheiro

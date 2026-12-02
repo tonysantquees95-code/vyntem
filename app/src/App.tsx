@@ -58,7 +58,7 @@ export function App() {
     verificar(sessao.token).then((licenca) => definirSessao({ ...sessao, licenca })).catch((e) => { if (e instanceof ErroConta && e.status === 401) definirSessao(null); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // Vendas pagas da Vênus caem sozinhas no "Caixa da loja": ao abrir, a cada minuto e quando o app volta para a tela.
+  // Vendas pagas da Valenial AI caem sozinhas no "Caixa da loja": ao abrir, a cada minuto e quando o app volta para a tela.
   useEffect(() => {
     if (!sessao || demo) return;
     const buscar = () => { if (document.visibilityState === "visible") void sincronizarCaixa(sessao.token); };
@@ -72,7 +72,7 @@ export function App() {
   useEffect(() => {
     if (!motor.agendarLembretes) return;
     const lista = ajustes.lembretes ? lembretes(banco.pendencias, new Date()) : [];
-    void motor.agendarLembretes(lista).then((r) => setAvisoLembrete(r === "negado" && lista.length ? "Os avisos de vencimento estão bloqueados. Libere as notificações do Vyntem em Configurações do Android › Apps › Vyntem › Notificações." : ""));
+    void motor.agendarLembretes(lista).then((r) => setAvisoLembrete(r === "negado" && lista.length ? "Os avisos de vencimento estão bloqueados. Libere as notificações do Vyntenial em Configurações do Android › Apps › Vyntenial › Notificações." : ""));
   }, [motor, banco.pendencias, ajustes.lembretes]);
   const sairDaConta = () => { if (sessao) void sair(sessao.token); definirSessao(null); };
   const [aba, setAba] = useState<IdAba>("inicio");
@@ -96,7 +96,7 @@ export function App() {
   const atualizar = useCallback(async (v: InfoVersao) => {
     setAvisoAtualizacao(motor.recursos.atualizaSozinho ? "Baixando a versão nova…" : "");
     try {
-      if (motor.recursos.atualizaSozinho) { await motor.instalarAtualizacao(v.url, v.sha256); setAvisoAtualizacao(motor.plataforma === "android" ? "Pronto: toque em Instalar na tela do Android que abriu." : "Baixando a versão nova: o Vyntem vai fechar, atualizar e abrir de novo sozinho."); }
+      if (motor.recursos.atualizaSozinho) { await motor.instalarAtualizacao(v.url, v.sha256); setAvisoAtualizacao(motor.plataforma === "android" ? "Pronto: toque em Instalar na tela do Android que abriu." : "Baixando a versão nova: o Vyntenial vai fechar, atualizar e abrir de novo sozinho."); }
       else await motor.abrirLink(v.url);
     } catch (e) { setAvisoAtualizacao(e instanceof Error ? e.message : typeof e === "string" ? e : "Não consegui atualizar agora."); }
   }, [motor]);
@@ -123,7 +123,7 @@ export function App() {
 
   if (apresentar) return <Apresentacao aoConcluir={() => { setNovidades([]); setApresentar(false); }} />;
   if (!sessao) return <Conta aparelho={aparelhoLocal(motor.plataforma)} aoEntrar={definirSessao} />;
-  // O Vyntem é grátis: basta ter entrado com o Vetorial ID (sem plano, sem teste, sem trava de licença).
+  // O Vyntenial é grátis: basta ter entrado com o Vetorial ID (sem plano, sem teste, sem trava de licença).
 
   const ir = (id: string) => { setAba(id as IdAba); setMenu(false); };
   const telas: Record<IdAba, ReactNode> = {
@@ -140,9 +140,9 @@ export function App() {
   const aoTocar = (e: TouchEvent) => { const t = e.touches[0]; inicioToque.current = t && t.clientX < 24 ? t.clientX : null; };
   const aoSoltar = (e: TouchEvent) => { const t = e.changedTouches[0]; const i = inicioToque.current; inicioToque.current = null; if (t && i != null && t.clientX - i > 60) setMenu(true); };
   const falha = erroDeGravacao();
-  const Marca = ({ tam }: { tam: number }) => <><LogoVivo tam={tam} /><div><div className="text-lg font-semibold leading-tight tracking-wide">Vyntem</div><div className="text-[11px] text-suave">Finanças com IA</div></div></>;
+  const Marca = ({ tam }: { tam: number }) => <><LogoVivo tam={tam} /><div><div className="text-lg font-semibold leading-tight tracking-wide">Vyntenial</div><div className="text-[11px] text-suave">Finanças com IA</div></div></>;
   const doMenu = {
-    nome: "Vyntem", sub: "Vetorial Tech", aba, logo: <LogoVivo tam={42} />,
+    nome: "Vyntenial", sub: "Vetorial Tech", aba, logo: <LogoVivo tam={42} />,
     itens: ABAS.map((a) => ({ id: a.id, rotulo: a.rotulo, icone: <Icone nome={a.icone} tam={19} /> })),
     grupos: [["Dinheiro", ["inicio", "lancamentos", "pendencias", "graficos"]], ["Cadastros", ["contas", "categorias"]], ["Ajuda e conta", ["assistente", "ajustes", "conta"]]] as const,
     atalhos: ([["lancamentos", "Lançamentos"], ["pendencias", "Pendências"], ["graficos", "Gráficos"], ["assistente", "Assistente"]] as const).flatMap(([id, rotulo]) => ABAS.filter((a) => a.id === id).map((a) => ({ rotulo, icone: <Icone nome={a.icone} tam={20} />, fazer: () => ir(a.id) }))),
@@ -161,12 +161,12 @@ export function App() {
               <LogoVivo tam={48} />
               <button onClick={() => setMenu(true)} aria-label="Abrir menu" aria-haspopup="dialog" className="menu-vidro grid h-10 w-12 place-items-center rounded-xl text-texto"><Icone nome="menu" /></button>
             </div>
-            <div className="min-w-0"><div className="text-lg font-semibold leading-tight tracking-wide">Vyntem</div><div className="text-[11px] text-suave">Finanças com IA</div></div>
+            <div className="min-w-0"><div className="text-lg font-semibold leading-tight tracking-wide">Vyntenial</div><div className="text-[11px] text-suave">Finanças com IA</div></div>
           </div>
           <h1 className="hidden text-xl font-bold sm:block">{ABAS.find((a) => a.id === aba)?.rotulo}</h1>
           {ajustes.esconderValores ? <button onClick={() => setEspiar((v) => !v)} aria-label={espiar ? "Esconder valores" : "Mostrar valores"} className="grid size-11 place-items-center rounded-xl text-suave hover:text-texto"><Icone nome={espiar ? "olho" : "olho_off"} /></button> : <button onClick={() => definirAjustes({ esconderValores: true })} aria-label="Esconder valores" className="grid size-11 place-items-center rounded-xl text-suave hover:text-texto"><Icone nome="olho" /></button>}
         </header>
-        {demo && <div className="mb-3"><Aviso>Você está no navegador: tudo funciona, só não há atualização automática. Instale o Vyntem no Android ou no Windows.</Aviso></div>}
+        {demo && <div className="mb-3"><Aviso>Você está no navegador: tudo funciona, só não há atualização automática. Instale o Vyntenial no Android ou no Windows.</Aviso></div>}
         {falha && <div className="mb-3"><Aviso tom="erro">{falha}</Aviso></div>}
         {nova && <AtualizacaoAviso nova={nova} baixarSozinho={baixarAgora === nova.numero || ajustes.autoAtualizar} aoSemSuporte={() => void atualizar(nova)} />}
         {avisoAtualizacao && <div className="mb-3"><Aviso tom="ok">{avisoAtualizacao}</Aviso></div>}

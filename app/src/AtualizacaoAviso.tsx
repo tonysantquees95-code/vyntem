@@ -5,7 +5,7 @@ import type { InfoVersao } from "./atualizacao";
 import { Aviso, Botao } from "./ui";
 
 /**
- * Atualização no jeito da Vênus: avisa da versão nova, mostra a barra do download e deixa a pessoa escolher a hora de instalar.
+ * Atualização no jeito da Valenial AI: avisa da versão nova, mostra a barra do download e deixa a pessoa escolher a hora de instalar.
  * `baixarSozinho`: começa a baixar assim que aparece (ajuste "Atualizar sozinho"); a instalação continua sendo escolha da pessoa.
  */
 export function AtualizacaoAviso({ nova, baixarSozinho, aoSemSuporte }: { nova: InfoVersao; baixarSozinho: boolean; aoSemSuporte: () => void }) {
@@ -51,9 +51,9 @@ export function AtualizacaoAviso({ nova, baixarSozinho, aoSemSuporte }: { nova: 
   return (
     <div className="mb-3 space-y-2">
       <Aviso>
-        {fase === "nova" && <>Tem versão nova do Vyntem (1.{nova.numero}). <button className="ml-1 underline" onClick={() => void baixar()}>Baixar</button></>}
-        {fase === "baixando" && <>Baixando o Vyntem 1.{nova.numero}{pct !== null ? ` · ${pct}%` : "…"}{total > 0 ? ` (${bytes(feitos)} de ${bytes(total)})` : ""}</>}
-        {fase === "pronta" && <>O Vyntem 1.{nova.numero} está pronto para instalar. {motor.plataforma === "android" ? "O Android vai pedir a sua confirmação." : "O Vyntem fecha, atualiza e abre de novo sozinho."}</>}
+        {fase === "nova" && <>Tem versão nova do Vyntenial (1.{nova.numero}). <button className="ml-1 underline" onClick={() => void baixar()}>Baixar</button></>}
+        {fase === "baixando" && <>Baixando o Vyntenial 1.{nova.numero}{pct !== null ? ` · ${pct}%` : "…"}{total > 0 ? ` (${bytes(feitos)} de ${bytes(total)})` : ""}</>}
+        {fase === "pronta" && <>O Vyntenial 1.{nova.numero} está pronto para instalar. {motor.plataforma === "android" ? "O Android vai pedir a sua confirmação." : "O Vyntenial fecha, atualiza e abre de novo sozinho."}</>}
         {fase === "erro" && <>{erro || "Não consegui atualizar agora."} <button className="ml-1 underline" onClick={() => void baixar()}>Tentar de novo</button></>}
       </Aviso>
       {(fase === "baixando" || fase === "pronta") && (

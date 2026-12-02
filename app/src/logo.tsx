@@ -5,14 +5,14 @@ const CIFRAO = "M4 0 L4 12 M7 3.5 C7 1.5 1 1.5 1 4 C1 6.5 7 5.5 7 8 C7 10.5 1 10
 const ANGULOS = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
 
 /**
- * A marca do Vyntem: um V em tubo (jeito Vetorial: degradê, sombra e brilho) cuja perna direita termina numa seta que aponta
+ * A marca do Vyntenial: um V em tubo (jeito Vetorial: degradê, sombra e brilho) cuja perna direita termina numa seta que aponta
  * para uma moeda, com barras de gráfico embaixo. O degradê acompanha a cor escolhida em Ajustes; a moeda é sempre dourada.
  * `fundo`: desenha o quadrado arredondado violeta do ícone do app.
  */
 export function MarcaVyntem({ tam = 40, fundo = false, className = "" }: { tam?: number; fundo?: boolean; className?: string }) {
   const id = useId().replace(/:/g, "");
   return (
-    <svg viewBox="0 0 200 200" width={tam} height={tam} className={className} role="img" aria-label="Vyntem">
+    <svg viewBox="0 0 200 200" width={tam} height={tam} className={className} role="img" aria-label="Vyntenial">
       <defs>
         <linearGradient id={`t${id}`} gradientUnits="userSpaceOnUse" x1="30" y1="170" x2="165" y2="60">
           <stop offset="0" stopColor="var(--color-neon)" />

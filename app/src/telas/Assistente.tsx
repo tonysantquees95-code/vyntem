@@ -119,7 +119,7 @@ export function Assistente({ aoLancar }: { aoLancar: (p: PedidoDeLancamento) => 
         <button type="submit" disabled={!texto.trim() || ocupado} aria-label="Enviar" className="btn-primario grid size-11 flex-none place-items-center rounded-xl bg-neon text-fundo disabled:opacity-40"><Icone nome="enviar" /></button>
       </form>
       <Folha aberta={fotoAberta} titulo="Foto da nota" aoFechar={() => setFotoAberta(false)}>
-        <div className="space-y-3"><p className="text-sm text-suave">O Vyntem lê o valor, a data e a loja da nota e já lança o gasto; se algo estiver errado, toque em Editar.</p><OpcoesDeFoto aoFoto={(f) => { setFotoAberta(false); void foto(f); }} /></div>
+        <div className="space-y-3"><p className="text-sm text-suave">O Vyntenial lê o valor, a data e a loja da nota e já lança o gasto; se algo estiver errado, toque em Editar.</p><OpcoesDeFoto aoFoto={(f) => { setFotoAberta(false); void foto(f); }} /></div>
       </Folha>
     </div>
   );

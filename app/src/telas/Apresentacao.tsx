@@ -48,12 +48,12 @@ export function Tour({ aoTerminar, rotuloFinal = "Continuar", aoFechar }: { aoTe
 function Permissoes({ aoVoltar, aoContinuar }: { aoVoltar: () => void; aoContinuar: () => void }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4">
-      <div><h1 className="text-2xl font-extrabold">Permissões</h1><p className="mt-1 text-sm text-suave">O Vyntem só pede o que precisa. Veja o que é usado e por quê:</p></div>
+      <div><h1 className="text-2xl font-extrabold">Permissões</h1><p className="mt-1 text-sm text-suave">O Vyntenial só pede o que precisa. Veja o que é usado e por quê:</p></div>
       <div className="rolagem min-h-0 flex-1 space-y-3 overflow-y-auto">
         <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="camera" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Câmera <span className="ml-1 rounded-full bg-neon/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neon">opcional</span></b><p className="mt-1 text-sm text-suave">Só para fotografar uma nota ou comprovante e deixar a IA lançar o gasto. O Android pergunta na primeira vez que você tocar em tirar foto. Sem ela, você ainda pode escolher uma imagem da galeria ou lançar à mão.</p></div>
         <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="sino" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Notificações <span className="ml-1 rounded-full bg-neon/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neon">opcional</span></b><p className="mt-1 text-sm text-suave">Só para avisar na véspera e no dia do vencimento das contas a pagar e a receber que você cadastrar. O Android pergunta na primeira vez que houver uma conta para avisar. Sem ela, as contas continuam aparecendo dentro do app. Dá para desligar em Ajustes.</p></div>
         <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="internet" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Internet</b><p className="mt-1 text-sm text-suave">Para procurar atualizações e usar a inteligência artificial (ler fotos e responder perguntas). Os seus lançamentos não são enviados para lugar nenhum.</p></div>
-        <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="baixar" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Instalar atualizações <span className="ml-1 rounded-full bg-neon/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neon">opcional</span></b><p className="mt-1 text-sm text-suave">Quando sai versão nova, o Vyntem baixa e você toca em instalar. O Android pode pedir para liberar a instalação por este app, uma vez.</p></div>
+        <div className="rounded-2xl border border-borda bg-painel p-4"><b><Icone nome="baixar" tam={18} className="mr-2 inline-block align-[-0.2em] text-neon" />Instalar atualizações <span className="ml-1 rounded-full bg-neon/15 px-2 py-0.5 text-[10px] uppercase tracking-wider text-neon">opcional</span></b><p className="mt-1 text-sm text-suave">Quando sai versão nova, o Vyntenial baixa e você toca em instalar. O Android pode pedir para liberar a instalação por este app, uma vez.</p></div>
       </div>
       <div className="flex gap-3">
         <button onClick={aoVoltar} className="rounded-xl border border-borda px-5 py-3">‹ Voltar</button>
@@ -74,7 +74,7 @@ export function Termos({ aoAceitar, aoVoltar, aoFechar }: { aoAceitar?: () => vo
       </div>
       {aoAceitar ? (
         <>
-          <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="size-5 accent-cyan-300" checked={ok} onChange={(e) => setOk(e.target.checked)} />Li e aceito os termos de uso do Vyntem.</label>
+          <label className="flex cursor-pointer items-center gap-3 text-sm"><input type="checkbox" className="size-5 accent-cyan-300" checked={ok} onChange={(e) => setOk(e.target.checked)} />Li e aceito os termos de uso do Vyntenial.</label>
           <div className="flex gap-3">
             {aoVoltar && <button onClick={aoVoltar} className="rounded-xl border border-borda px-5 py-3">‹ Voltar</button>}
             <button disabled={!ok} onClick={aoAceitar} className="flex-1 rounded-xl bg-neon py-3 font-extrabold text-[#04121c] disabled:opacity-40">Aceitar e continuar</button>

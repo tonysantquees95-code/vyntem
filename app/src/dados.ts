@@ -1,4 +1,4 @@
-// Modelo de dados do Vyntem. Todo dinheiro é guardado em CENTAVOS (número inteiro): nada de erro de arredondamento.
+// Modelo de dados do Vyntenial. Todo dinheiro é guardado em CENTAVOS (número inteiro): nada de erro de arredondamento.
 export type TipoConta = "dinheiro" | "banco" | "poupanca" | "cartao";
 export type TipoLancamento = "receita" | "despesa" | "transferencia";
 export type Escopo = "pessoal" | "negocio";
