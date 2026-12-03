@@ -58,7 +58,7 @@ export function App() {
     verificar(sessao.token).then((licenca) => definirSessao({ ...sessao, licenca })).catch((e) => { if (e instanceof ErroConta && e.status === 401) definirSessao(null); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // Vendas pagas da Valenial AI caem sozinhas no "Caixa da loja": ao abrir, a cada minuto e quando o app volta para a tela.
+  // Vendas pagas da Valeny AI caem sozinhas no "Caixa da loja": ao abrir, a cada minuto e quando o app volta para a tela.
   useEffect(() => {
     if (!sessao || demo) return;
     const buscar = () => { if (document.visibilityState === "visible") void sincronizarCaixa(sessao.token); };

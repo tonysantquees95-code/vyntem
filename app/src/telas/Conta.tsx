@@ -5,7 +5,7 @@ import { RecuperarSenha } from "./RecuperarSenha";
 
 const campo = "min-h-11 w-full rounded-xl border border-borda bg-black/20 px-3 text-[15px]";
 
-/** Login com o Vetorial ID, a mesma conta da Valenial AI. Mostra o limite de aparelhos do servidor e deixa trocar. */
+/** Login com o Vetorial ID, a mesma conta da Valeny AI. Mostra o limite de aparelhos do servidor e deixa trocar. */
 export function Conta({ aparelho, aoEntrar }: { aparelho: Aparelho; aoEntrar: (s: Sessao) => void }) {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -34,7 +34,7 @@ export function Conta({ aparelho, aoEntrar }: { aparelho: Aparelho; aoEntrar: (s
   if (esqueci) return <RecuperarSenha emailInicial={email} aoVoltar={(e) => { if (e) setEmail(e); setEsqueci(false); }} />;
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-4 px-4 py-8">
-      <div className="text-center"><img src={`${import.meta.env.BASE_URL}vyntem.png`} alt="" width={72} height={72} className="mx-auto size-[72px] rounded-2xl brilho" /><h1 className="mt-3 text-2xl font-semibold">Vyntenial</h1><p className="text-xs uppercase tracking-[0.2em] text-neon">Finanças com IA</p><p className="text-sm text-suave">Entre com o seu Vetorial ID, o mesmo da Valenial AI.</p></div>
+      <div className="text-center"><img src={`${import.meta.env.BASE_URL}vyntem.png`} alt="" width={72} height={72} className="mx-auto size-[72px] rounded-2xl brilho" /><h1 className="mt-3 text-2xl font-semibold">Vyntenial</h1><p className="text-xs uppercase tracking-[0.2em] text-neon">Finanças com IA</p><p className="text-sm text-suave">Entre com o seu Vetorial ID, o mesmo da Valeny AI.</p></div>
       {limite ? (
         <Cartao titulo={limite.tipo === "sessoes" ? "Limite de aparelhos ao mesmo tempo" : "Limite de aparelhos vinculados"}>
           <p className="mb-3 text-sm text-suave">{limite.tipo === "sessoes" ? "Encerre uma sessão para entrar neste aparelho." : "Remova um aparelho para vincular este."}</p>
