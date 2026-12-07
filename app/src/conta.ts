@@ -1,4 +1,4 @@
-// Vetorial ID: login único (o mesmo da Valeny AI), licença e limite de aparelhos vêm do servidor.
+// Vetorial ID: login único (o mesmo da Mayvis AI), licença e limite de aparelhos vêm do servidor.
 import { SERVIDOR } from "./servidor";
 export { SERVIDOR };
 

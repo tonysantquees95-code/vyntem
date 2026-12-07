@@ -1,4 +1,4 @@
-// Valeny AI → Vyntenial: cada venda PAGA e confirmada na Valeny AI vira um lançamento de entrada na conta "Caixa da loja"
+// Mayvis AI → Vyntenial: cada venda PAGA e confirmada na Mayvis AI vira um lançamento de entrada na conta "Caixa da loja"
 // (nota "Pedido #123 · Maria Souza"); venda cancelada ou devolvida vira um estorno. Pedido aguardando pagamento nunca chega aqui.
 // Lógica pura (testada no Node): sem rede e sem localStorage. Dinheiro em centavos; datas AAAA-MM-DD.
 import type { Banco, Categoria, Conta, Lancamento } from "./dados.ts";

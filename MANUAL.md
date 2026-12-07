@@ -29,6 +29,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-07 | Nomes novos nos textos (Mayvis AI, Vlop Clean, RoyalHub) e teste `nomes.test.mjs` que barra nome antigo | textos do app, teste de nomes |
 | 2026-12-02 | Nome visível passou de Vyntem para Vyntenial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
 | 29/11/2026 | Menu trocado pelo padrão da suíte (modelo: Painel Dev, `barra.css`): grupos, Ir para, item encaixado no trilho de atalhos | menu |
 | 2026-11-29 | Visual novo da suíte: logo com o menu abaixo, sem a barra de baixo, marca no fundo, quadros e menu em vidro | `app/src/App.tsx`, `app/src/index.css`, `app/public/marca.svg` |

@@ -121,7 +121,7 @@ public class VyntemPlugin extends Plugin {
         });
     }
 
-    // ---- Atualização em duas etapas (igual à Valeny AI): baixar com barra de andamento e instalar quando a pessoa tocar.
+    // ---- Atualização em duas etapas (igual à Mayvis AI): baixar com barra de andamento e instalar quando a pessoa tocar.
     private volatile String atuEstado = "parada";
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";
