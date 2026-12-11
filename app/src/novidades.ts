@@ -23,6 +23,7 @@ export const NOVIDADES: Novidade[] = [
   { id: 16, data: "2026-11-25", tipo: "novo", titulo: "Relatório do mês em PDF", texto: "Em Gráficos, no fim da tela, gere o relatório do mês em PDF: entradas, saídas, quanto sobrou, gastos por categoria, maiores saídas e contas em aberto. Dá para mandar pelo WhatsApp ou e-mail, ou guardar. Ele respeita a chave Pessoal ou Negócio. É feito no seu aparelho e não tem valor fiscal." },
   { id: 17, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo", texto: "No celular, a marca fica no canto de cima com o botão do menu logo abaixo, e a barra de baixo saiu: tudo está no menu. A marca do Vyntenial virou o fundo do app e os quadros ficaram em vidro. O botão de novo lançamento continua no canto." },
   { id: 18, data: "2026-12-02", tipo: "melhoria", titulo: "O Vyntem agora é Vyntenial", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
+  { id: 19, data: "2026-12-11", tipo: "correcao", titulo: "Mais segurança para os seus dados", texto: "Se os dados guardados neste aparelho ficarem ilegíveis, o Vyntenial agora preserva uma cópia de segurança e avisa na tela, em vez de começar do zero em silêncio. A atualização do app também só é baixada do endereço oficial e com a conferência de integridade (SHA-256) obrigatória." },
 ];
 
 export const ROTULO: Record<TipoNovidade, string> = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
