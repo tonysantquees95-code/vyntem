@@ -1,4 +1,4 @@
-# Vyntem
+# Vyntenial
 
 Controle de gastos com inteligência artificial, da Vetorial Tech. Android (Capacitor) e Windows (Tauri), mesma interface.
 
