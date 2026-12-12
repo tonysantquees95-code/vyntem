@@ -6,13 +6,31 @@ import * as Pend from "./pendencias.ts";
 import { filtrarPorVisao, type Visao } from "./escopo.ts";
 
 const CHAVE = "vyntem.dados";
+const PREFIXO_QUARENTENA = CHAVE + ".corrompido.";
+let avisoDeQuarentena = "";
 let atual: Banco = carregar();
 const ouvintes = new Set<() => void>();
 
-function carregar(): Banco {
-  try { const bruto = localStorage.getItem(CHAVE); return bruto ? limparBanco(JSON.parse(bruto)) : bancoVazio(); } catch { return bancoVazio(); }
+/** Banco ilegível nunca é apagado em silêncio: o texto original vai para a quarentena (chave com data/hora)
+ *  e a pessoa é avisada na tela. Só "Apagar todos os dados" remove também a quarentena. */
+function guardarEmQuarentena(bruto: string): void {
+  try {
+    const chave = PREFIXO_QUARENTENA + new Date().toISOString();
+    if (localStorage.getItem(chave) !== bruto) localStorage.setItem(chave, bruto);
+    avisoDeQuarentena = "Seus dados guardados estavam ilegíveis e foram preservados numa cópia de segurança neste aparelho (quarentena). O Vyntenial começou com um banco vazio: se tiver um backup, restaure em Ajustes. Não apague os dados do app antes de falar com o suporte.";
+  } catch { avisoDeQuarentena = "Seus dados guardados estavam ilegíveis e não consegui preservar uma cópia neste aparelho. O Vyntenial começou com um banco vazio: se tiver um backup, restaure em Ajustes."; }
 }
-let ultimoErro = "";
+function carregar(): Banco {
+  let bruto: string | null = null;
+  try { bruto = localStorage.getItem(CHAVE); } catch { return bancoVazio(); }
+  if (!bruto) return bancoVazio();
+  try {
+    const obj: unknown = JSON.parse(bruto);
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("banco não é um objeto");
+    return limparBanco(obj);
+  } catch { guardarEmQuarentena(bruto); return bancoVazio(); }
+}
+let ultimoErro = avisoDeQuarentena;
 /** Mudança feita: guarda, avisa as telas e devolve um texto de erro se o aparelho não deixou guardar. */
 function aplicar(novo: Banco): string {
   atual = novo;
@@ -80,4 +98,9 @@ export function importarBackup(texto: string): string {
   if (!b.lancamentos.length && !(Array.isArray((obj as { lancamentos?: unknown }).lancamentos) && (obj as { lancamentos: unknown[] }).lancamentos.length === 0)) return "O backup está vazio ou estragado.";
   return aplicar(b);
 }
-export const apagarTudo = (): string => aplicar(bancoVazio());
+export function apagarTudo(): string {
+  // apagar de verdade inclui as cópias em quarentena (senão o dado "apagado" continuaria no aparelho)
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith(PREFIXO_QUARENTENA)) localStorage.removeItem(k); } catch { /* sem armazenamento */ }
+  avisoDeQuarentena = "";
+  return aplicar(bancoVazio());
+}

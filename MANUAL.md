@@ -1,4 +1,4 @@
-# Manual — Vyntem
+# Manual — Vyntenial
 
 > Escrito para a Vetorial Tech. Não contém segredos: só diz ONDE ficam. Visão de todos os apps: Manual da Vetorial Tech (Drive).
 
@@ -29,6 +29,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-11 | Lote 1 da auditoria: APK de release (não debuggable) assinado com a mesma chave; receiver exportado sem uso removido; banco ilegível vai para quarentena com aviso (só "Apagar todos os dados" apaga a quarentena); atualizador só aceita `github.com/tonysantquees95-code/(vyntenial\|Vyntem)/releases/download/.../(Vyntenial\|Vyntem)(Setup).(apk\|exe)` com SHA-256 obrigatório, teto de 512 MB e rehash antes de instalar; regra anti-`assembleDebug` no teste de segurança | `.github/workflows/app.yml`, `android/src/VyntemPlugin.java`, `app/src/banco.ts`, `app/src/atualizacao.ts`, `desktop/src-tauri/src/main.rs`, `app/teste/seguranca.test.mjs` |
 | 2026-12-07 | Nomes novos nos textos (Mayvis AI, Vlop Clean, RoyalHub) e teste `nomes.test.mjs` que barra nome antigo | textos do app, teste de nomes |
 | 2026-12-02 | Nome visível passou de Vyntem para Vyntenial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
 | 29/11/2026 | Menu trocado pelo padrão da suíte (modelo: Painel Dev, `barra.css`): grupos, Ir para, item encaixado no trilho de atalhos | menu |

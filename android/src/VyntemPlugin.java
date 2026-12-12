@@ -1,10 +1,6 @@
 package tech.vetorial.vyntem;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.content.pm.PackageInstaller;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -16,38 +12,89 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.MessageDigest;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
 /** Parte nativa do Vyntenial: só a atualização do próprio app (baixar com andamento, conferir SHA-256 e abrir a instalação). Os dados ficam no WebView. */
 @CapacitorPlugin(name = "Vyntem")
 public class VyntemPlugin extends Plugin {
-    // ------------------------------------------------------------ atualização do próprio Vyntenial
-    private static final String ACAO_INSTALAR = "tech.vetorial.vyntem.INSTALAR";
-    private BroadcastReceiver instalador;
+    // Só o APK publicado neste repositório (nome novo e antigo, na transição), sempre com SHA-256.
+    private static final Pattern URL_PERMITIDA = Pattern.compile(
+            "^https://github\\.com/tonysantquees95-code/(?:vyntenial|vyntem)/releases/download/[^/\\s?#]+/(?:vyntenial|vyntem)\\.apk$",
+            Pattern.CASE_INSENSITIVE);
+    private static final Pattern SHA256 = Pattern.compile("^[0-9a-fA-F]{64}$");
+    private static final long TAMANHO_MAXIMO = 512L * 1024 * 1024;
 
-    @Override
-    public void load() {
-        instalador = new BroadcastReceiver() {
-            @Override
-            public void onReceive(Context ctx, Intent i) {
-                int status = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
-                if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-                    Intent confirmar = (Intent) i.getParcelableExtra(Intent.EXTRA_INTENT);
-                    if (confirmar != null) {
-                        confirmar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                        try { ctx.startActivity(confirmar); } catch (Exception e) { /* sem tela de confirmação */ }
-                    }
+    private static boolean enderecoPermitido(String url, String sha) {
+        return url != null && sha != null && URL_PERMITIDA.matcher(url).matches() && SHA256.matcher(sha).matches();
+    }
+
+    private static String sha256De(File arquivo) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new FileInputStream(arquivo)) {
+            byte[] b = new byte[64 * 1024];
+            int n;
+            while ((n = in.read(b)) > 0) md.update(b, 0, n);
+        }
+        StringBuilder hex = new StringBuilder();
+        for (byte x : md.digest()) hex.append(String.format("%02x", x));
+        return hex.toString();
+    }
+
+    /** Baixa com teto de tamanho e confere o SHA-256 do arquivo já gravado (rehash antes de instalar). */
+    private File baixarEConferir(String url, String sha, boolean comAndamento) throws Exception {
+        File apk = new File(getContext().getCacheDir(), "vyntem-atualizacao.apk");
+        HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        c.setConnectTimeout(20_000);
+        c.setReadTimeout(60_000);
+        try {
+            if (c.getResponseCode() != 200) throw new Exception("O download falhou (" + c.getResponseCode() + ").");
+            // o GitHub redireciona o download para o armazenamento dele; fora disso (ou sem https) não segue
+            URL fim = c.getURL();
+            String host = fim.getHost().toLowerCase(Locale.ROOT);
+            if (!"https".equals(fim.getProtocol()) || !(host.equals("github.com") || host.endsWith(".githubusercontent.com"))) {
+                throw new Exception("Endereço de atualização não permitido.");
+            }
+            if (comAndamento && c.getContentLengthLong() > 0) atuTotal = c.getContentLengthLong();
+            long feito = 0;
+            try (InputStream in = c.getInputStream(); FileOutputStream out = new FileOutputStream(apk)) {
+                byte[] b = new byte[64 * 1024];
+                int n;
+                while ((n = in.read(b)) > 0) {
+                    feito += n;
+                    if (feito > TAMANHO_MAXIMO) { apk.delete(); throw new Exception("A atualização é maior que o esperado. Nada foi instalado."); }
+                    out.write(b, 0, n);
+                    if (comAndamento) atuFeitos = feito;
                 }
             }
-        };
-        IntentFilter f = new IntentFilter(ACAO_INSTALAR);
-        if (Build.VERSION.SDK_INT >= 33) getContext().registerReceiver(instalador, f, Context.RECEIVER_EXPORTED);
-        else getContext().registerReceiver(instalador, f);
+        } finally { c.disconnect(); }
+        if (!sha.equalsIgnoreCase(sha256De(apk))) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
+        return apk;
+    }
+
+    private void abrirInstalacao(File apk, PluginCall call) {
+        final Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
+        final Intent it = new Intent(Intent.ACTION_VIEW);
+        it.setDataAndType(uri, "application/vnd.android.package-archive");
+        it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        getActivity().runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                try { getContext().startActivity(it); call.resolve(); }
+                catch (Exception e) { call.reject("Não consegui abrir a instalação: " + e.getMessage()); }
+            }
+        });
     }
 
     private boolean podeInstalar() {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getContext().getPackageManager().canRequestPackageInstalls();
     }
-
 
     private void pedirTela(String id) {
         if ("instalar".equals(id)) abrirTela(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getContext().getPackageName())), new Intent(Settings.ACTION_SECURITY_SETTINGS));
@@ -67,10 +114,7 @@ public class VyntemPlugin extends Plugin {
     public void instalarAtualizacao(final PluginCall call) {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
-        final boolean https = url.startsWith("https://");
-        String host = "";
-        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); } catch (Exception e) { /* url inválida */ }
-        if (!https || !(host.equals("github.com") || host.endsWith(".githubusercontent.com") || host.endsWith(".github.com"))) {
+        if (!enderecoPermitido(url, sha)) {
             call.reject("Endereço de atualização não permitido.");
             return;
         }
@@ -83,37 +127,8 @@ public class VyntemPlugin extends Plugin {
             @Override
             public void run() {
                 try {
-                    File apk = new File(getContext().getCacheDir(), "vyntem-atualizacao.apk");
-                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
-                    c.setConnectTimeout(20_000);
-                    c.setReadTimeout(60_000);
-                    if (c.getResponseCode() != 200) throw new Exception("O download falhou (" + c.getResponseCode() + ").");
-                    java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
-                    java.io.InputStream in = c.getInputStream();
-                    java.io.FileOutputStream out = new java.io.FileOutputStream(apk);
-                    try {
-                        byte[] b = new byte[64 * 1024];
-                        int n;
-                        while ((n = in.read(b)) > 0) { out.write(b, 0, n); md.update(b, 0, n); }
-                    } finally { out.close(); in.close(); c.disconnect(); }
-                    StringBuilder hex = new StringBuilder();
-                    for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!sha.isEmpty() && !sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
-
                     // abre a tela de instalação do próprio Android (mais confiável que a sessão do instalador, que às vezes não mostra a confirmação)
-                    final android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
-                    final Intent it = new Intent(Intent.ACTION_VIEW);
-                    it.setDataAndType(uri, "application/vnd.android.package-archive");
-                    it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    getActivity().runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            try { getContext().startActivity(it); call.resolve(); }
-                            catch (Exception e) { call.reject("Não consegui abrir a instalação: " + e.getMessage()); }
-                        }
-                    });
-                    return;
-
+                    abrirInstalacao(baixarEConferir(url, sha, false), call);
                 } catch (Exception e) {
                     call.reject(e.getMessage() == null ? e.toString() : e.getMessage());
                 }
@@ -125,6 +140,7 @@ public class VyntemPlugin extends Plugin {
     private volatile String atuEstado = "parada";
     private volatile long atuFeitos = 0, atuTotal = 0;
     private volatile String atuErro = "";
+    private volatile String atuSha = "";
     private File atuArquivo = null;
 
     @PluginMethod
@@ -132,9 +148,7 @@ public class VyntemPlugin extends Plugin {
         final String url = call.getString("url", "");
         final String sha = call.getString("sha256", "");
         final long tamanho = call.getLong("tamanho", 0L);
-        String host = "";
-        try { host = new java.net.URL(url).getHost().toLowerCase(java.util.Locale.ROOT); } catch (Exception e) { /* url inválida */ }
-        if (!url.startsWith("https://") || !(host.equals("github.com") || host.endsWith(".githubusercontent.com") || host.endsWith(".github.com"))) {
+        if (!enderecoPermitido(url, sha) || tamanho > TAMANHO_MAXIMO) {
             call.reject("Endereço de atualização não permitido.");
             return;
         }
@@ -144,30 +158,13 @@ public class VyntemPlugin extends Plugin {
             return;
         }
         if ("baixando".equals(atuEstado)) { call.resolve(); return; }
-        atuEstado = "baixando"; atuFeitos = 0; atuTotal = tamanho; atuErro = ""; atuArquivo = null;
+        atuEstado = "baixando"; atuFeitos = 0; atuTotal = tamanho; atuErro = ""; atuArquivo = null; atuSha = sha;
         call.resolve();
         getBridge().execute(new Runnable() {
             @Override
             public void run() {
                 try {
-                    File apk = new File(getContext().getCacheDir(), "vyntem-atualizacao.apk");
-                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
-                    c.setConnectTimeout(20_000);
-                    c.setReadTimeout(60_000);
-                    if (c.getResponseCode() != 200) throw new Exception("O download falhou (" + c.getResponseCode() + ").");
-                    if (c.getContentLengthLong() > 0) atuTotal = c.getContentLengthLong();
-                    java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
-                    java.io.InputStream in = c.getInputStream();
-                    java.io.FileOutputStream out = new java.io.FileOutputStream(apk);
-                    try {
-                        byte[] b = new byte[64 * 1024];
-                        int n;
-                        while ((n = in.read(b)) > 0) { out.write(b, 0, n); md.update(b, 0, n); atuFeitos += n; }
-                    } finally { out.close(); in.close(); c.disconnect(); }
-                    StringBuilder hex = new StringBuilder();
-                    for (byte x : md.digest()) hex.append(String.format("%02x", x));
-                    if (!sha.isEmpty() && !sha.equalsIgnoreCase(hex.toString())) { apk.delete(); throw new Exception("O arquivo baixado não confere com o publicado. Nada foi instalado."); }
-                    atuArquivo = apk;
+                    atuArquivo = baixarEConferir(url, sha, true);
                     atuEstado = "pronta";
                 } catch (Exception e) {
                     atuErro = e.getMessage() == null ? "Não consegui baixar a atualização." : e.getMessage();
@@ -190,21 +187,23 @@ public class VyntemPlugin extends Plugin {
     @PluginMethod
     public void instalarBaixada(final PluginCall call) {
         final File apk = atuArquivo;
-        if (apk == null || !apk.isFile()) { call.reject("Ainda não há atualização baixada."); return; }
-        try {
-            final android.net.Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", apk);
-            final Intent it = new Intent(Intent.ACTION_VIEW);
-            it.setDataAndType(uri, "application/vnd.android.package-archive");
-            it.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-            getActivity().runOnUiThread(new Runnable() {
-                @Override
-                public void run() {
-                    try { getContext().startActivity(it); call.resolve(); }
-                    catch (Exception e) { call.reject("Não consegui abrir a instalação: " + e.getMessage()); }
+        final String sha = atuSha;
+        if (apk == null || !apk.isFile() || !SHA256.matcher(sha).matches()) { call.reject("Ainda não há atualização baixada."); return; }
+        // reconfere o arquivo na hora de instalar: o que foi baixado pode ter sido trocado no cache
+        getBridge().execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    if (apk.length() > TAMANHO_MAXIMO || !sha.equalsIgnoreCase(sha256De(apk))) {
+                        apk.delete(); atuArquivo = null; atuEstado = "erro";
+                        call.reject("O arquivo baixado não confere com o publicado. Nada foi instalado.");
+                        return;
+                    }
+                    abrirInstalacao(apk, call);
+                } catch (Exception e) {
+                    call.reject("Não consegui abrir a instalação: " + e.getMessage());
                 }
-            });
-        } catch (Exception e) {
-            call.reject("Não consegui abrir a instalação: " + e.getMessage());
-        }
+            }
+        });
     }
 }

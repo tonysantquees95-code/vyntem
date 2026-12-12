@@ -93,6 +93,8 @@ test("Android: manifesto sem debug, sem tráfego aberto e sem componente exposto
   for (const f of gradle) {
     const x = lerTexto(f);
     assert.ok(!/debuggable\s*(=|\s)\s*true/.test(x) || EH_TESTE.test(f), `${f}: build de release com debuggable`);
+    // APK publicado nunca pode sair de build debug: ele nasce debuggable mesmo assinado depois (auditoria 2026-12-11)
+    assert.ok(!/assembleDebug/.test(x), `${f}: workflow/build usando assembleDebug (APK debuggable); use assembleRelease e assine depois`);
     assert.ok(!/android:usesCleartextTraffic[^\n]*true|usesCleartextTraffic["']?\s*[:=]\s*["']?true/.test(x), `${f}: workflow liga tráfego http`);
     assert.ok(!/QUERY_ALL_PACKAGES/.test(x) || liberado("permissao", f, "QUERY_ALL_PACKAGES"), `${f}: QUERY_ALL_PACKAGES (ver todos os apps instalados) precisa de justificativa em seguranca.permitidos.json`);
   }

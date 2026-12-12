@@ -1,4 +1,4 @@
-# Vyntem (Android + Windows) — notas para quem mexe no código
+# Vyntenial (Android + Windows) — notas para quem mexe no código
 
 ## Regra de ouro: toda mudança de função vai para a tela "O que há de novo"
 - Qualquer melhoria que mude o que o app faz ou como se usa (função nova, fluxo melhorado, correção de erro visível) ganha uma linha em `app/src/novidades.ts`.
